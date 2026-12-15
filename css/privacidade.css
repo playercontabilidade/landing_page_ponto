@@ -1,0 +1,45 @@
+/* Ponto Ágil – Página de Política de Privacidade */
+/* ---------- Página: Política de Privacidade ---------- */
+.container--texto { max-width: 900px; }
+.politica-topo { background: #fff; padding: 56px 20px 8px; text-align: center; }
+.politica-topo h1 { color: #0f172a; font-size: 48px; font-weight: 800; line-height: 1.15; }
+.politica-data { margin-top: 20px; color: var(--muted); font-size: 18px; }
+
+.politica { padding: 32px 20px 88px; background: #fff; }
+.politica .container {
+  background: #fff; border: 1px solid #eef2f7; border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, .09);
+  padding: 48px;
+}
+.politica__intro { font-size: 17px; line-height: 1.7; color: var(--text); }
+.politica__indice {
+  margin: 32px 0 8px; padding: 20px 24px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+}
+.politica__indice strong { color: var(--navy); }
+.politica__indice ol { margin: 10px 0 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+.politica__indice li { padding: 3px 0; break-inside: avoid; }
+.politica__indice a { color: var(--green-dark); font-weight: 500; }
+.politica__indice a:hover { text-decoration: underline; }
+
+.politica h2 { margin-top: 44px; padding-bottom: 10px; color: #1d4e9a; font-size: 24px; font-weight: 700; line-height: 1.25; border-bottom: 2px solid #7ed957; scroll-margin-top: 84px; }
+.politica h3 { margin-top: 20px; color: var(--navy-soft); font-size: 17px; font-weight: 700; }
+.politica p { margin-top: 12px; line-height: 1.7; color: #334155; }
+.politica ul { margin-top: 12px; padding-left: 22px; list-style: disc; }
+.politica li { margin-top: 8px; line-height: 1.65; color: #334155; }
+.politica li::marker { color: var(--green); }
+.texto-link { color: var(--green-dark); font-weight: 600; text-decoration: underline; }
+
+.politica__tabela { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 15px; }
+.politica__tabela th, .politica__tabela td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); line-height: 1.5; }
+.politica__tabela th { background: var(--surface); color: var(--navy); font-weight: 700; }
+.politica__tabela td { color: #334155; }
+.politica__voltar { margin-top: 48px; }
+
+@media (max-width: 899px) {
+  .politica-topo h1 { font-size: 32px; }
+  .politica .container { padding: 24px 20px; border-radius: 18px; }
+  .politica__indice ol { columns: 1; }
+  .politica__tabela { font-size: 14px; }
+  .politica__tabela th, .politica__tabela td { padding: 10px 8px; }
+}

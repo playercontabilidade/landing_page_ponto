@@ -1,0 +1,124 @@
+/* Ponto Ágil – Landing: seções de conteúdo (plataforma, como funciona, funcionalidades, benefícios, vídeos, calculadora, FAQ) */
+.secao { padding: 88px 24px; }
+.secao--cinza { background: var(--surface); }
+.secao__cab { max-width: 760px; margin: 0 auto 48px; text-align: center; }
+.eyebrow { color: var(--green-dark); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.secao__cab h2 { margin-top: 10px; color: var(--navy); font-size: 36px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+.secao__cab p { margin-top: 12px; color: var(--muted); font-size: 17px; }
+
+/* Cartões com flutuação e brilho verde ao passar o mouse */
+.cartao {
+  background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.cartao:hover { transform: translateY(-6px); border-color: var(--botao); box-shadow: 0 0 0 1px var(--botao), 0 16px 34px rgba(134, 224, 100, .28); }
+.icone { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: #e8f7ef; color: var(--green-dark); }
+.icone svg { width: 24px; height: 24px; }
+.cartao h3 { margin-top: 18px; color: var(--navy); font-size: 18px; font-weight: 700; }
+.cartao p { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+/* O que é o Ponto Ágil */
+.plataforma { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.plataforma .cartao ul { margin-top: 14px; display: grid; gap: 10px; }
+.plataforma .cartao li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.5; color: var(--text); }
+.plataforma .cartao li::before, .grupo li::before, .plano__itens li::before {
+  content: ""; position: absolute; left: 0; top: 2px; width: 18px; height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313946a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 18px no-repeat;
+}
+
+/* Como funciona */
+.passos { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: passo; }
+.passo { position: relative; padding: 28px 22px 24px; background: #fff; border-radius: 16px; border: 1px solid var(--border); }
+.passo::before {
+  counter-increment: passo; content: counter(passo); display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; font-size: 18px;
+}
+.passo h3 { margin-top: 16px; color: var(--navy); font-size: 17px; font-weight: 700; }
+.passo p { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+/* Funcionalidades */
+.grupos { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.grupo h3 { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--navy); font-size: 19px; font-weight: 700; }
+.grupo .icone { width: 42px; height: 42px; flex: none; }
+.grupo ul { margin-top: 18px; display: grid; gap: 12px; }
+.grupo li { position: relative; padding-left: 26px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 15px; line-height: 1.45; }
+.grupo li::before { top: 3px; }
+.tag { font-style: normal; flex: none; padding: 2px 9px; border-radius: 99px; background: var(--surface); color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.tag--p { background: #e1eefc; color: #1d4e9a; }
+.tag--c { background: #e8f7ef; color: var(--green-dark); }
+.legenda { max-width: 1120px; margin: 24px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 14px; color: var(--muted); }
+.legenda span { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Benefícios */
+.beneficios { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+/* Vídeos */
+
+/* Calculadora */
+.calc { background: linear-gradient(135deg, var(--navy), var(--navy-soft)); padding: 88px 24px; }
+.calc__grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+.calc .eyebrow { color: var(--neon); }
+.calc h2 { margin-top: 10px; color: #fff; font-size: 36px; font-weight: 800; line-height: 1.15; }
+.calc__texto > p { margin-top: 16px; color: rgba(255, 255, 255, .8); font-size: 17px; line-height: 1.6; }
+.calc__passo { margin-top: 14px; color: rgba(255, 255, 255, .8); font-size: 15px; }
+.calc__caixa { background: #fff; border-radius: 20px; padding: 32px; box-shadow: 0 24px 60px rgba(0, 0, 0, .28); }
+.calc__caixa ul { display: grid; gap: 12px; }
+.calc__caixa li { position: relative; padding-left: 28px; color: var(--text); font-weight: 500; }
+.calc__caixa li::before { content: ""; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.calc__caixa .btn { margin-top: 24px; }
+.calc__aviso { margin-top: 14px; color: var(--muted); font-size: 13px; text-align: center; }
+
+/* Perguntas frequentes */
+.faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+.faq details { background: #fff; border: 1px solid var(--border); border-radius: 14px; transition: border-color .2s, box-shadow .2s; }
+.faq details[open] { border-color: var(--botao); box-shadow: 0 8px 24px rgba(11, 31, 58, .08); }
+.faq summary { list-style: none; cursor: pointer; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--navy); font-weight: 700; font-size: 17px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--green-dark); font-size: 20px; font-weight: 700; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { padding: 0 24px 22px; color: var(--muted); line-height: 1.65; }
+.faq a { color: var(--green-dark); font-weight: 600; text-decoration: underline; }
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  .beneficios { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 899px) {
+  .secao, .calc { padding: 56px 20px; }
+  .secao__cab { margin-bottom: 32px; }
+  .secao__cab h2, .calc h2 { font-size: 28px; }
+  .plataforma, .passos, .grupos, .beneficios, .calc__grid { grid-template-columns: 1fr; }
+  .calc__grid { gap: 32px; }
+  .cartao { padding: 22px 20px; }
+  .grupo li { flex-wrap: wrap; }
+  .faq summary { padding: 16px 18px; font-size: 16px; }
+  .faq details p { padding: 0 18px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .cartao { transition: none; } }
+
+.cartao > .tag { display: inline-block; margin-top: 12px; }
+
+/* Problema */
+.dores { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.icone--alerta { background: #fdecec; color: #c2410c; }
+.dor__tag { display: inline-block; margin-top: 14px; color: #c2410c; font-size: 13px; font-weight: 700; }
+.dor__tag::before { content: "▾ "; }
+
+/* Destaques em grade variada */
+.bento { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.bento > .cartao { grid-column: span 2; position: relative; overflow: hidden; }
+.bento__1, .bento__4 { grid-column: span 4 !important; }
+.bento__5, .bento__6 { grid-column: span 3 !important; }
+.bento__2 { order: 0; } 
+.cartao--navy { background: linear-gradient(150deg, var(--navy), var(--navy-soft)); border-color: transparent; }
+.cartao--navy h3, .cartao--navy p { color: #fff; }
+.cartao--navy p { color: rgba(255, 255, 255, .8); max-width: 420px; }
+.cartao--navy .icone { background: rgba(134, 224, 100, .18); color: var(--neon); }
+.cartao--azul { background: linear-gradient(150deg, #e3effb, #f3f8fd); }
+.humor { position: absolute; right: 28px; bottom: 24px; display: flex; align-items: flex-end; gap: 8px; height: 90px; }
+.humor i { width: 14px; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--neon), var(--green)); opacity: .9; }
+@media (max-width: 899px) {
+  .dores { grid-template-columns: 1fr; }
+  .bento { grid-template-columns: 1fr; }
+  .bento > .cartao, .bento__1, .bento__4, .bento__5, .bento__6 { grid-column: auto !important; }
+  .humor { display: none; }
+}

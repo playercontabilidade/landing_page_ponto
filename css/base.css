@@ -1,0 +1,107 @@
+/* Ponto Ágil – Landing: base (variáveis, reset, botões), topo, rodapé e WhatsApp flutuante */
+:root {
+  --navy: #0b1f3a;
+  --navy-soft: #1b3358;
+  --green: #1db781;
+  --green-dark: #13946a;
+  --botao: #8dd45a;
+  --neon: #86e064;
+  --surface: #f3f7fb;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text); background: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[hidden] { display: none !important; }
+.container { width: 100%; max-width: 1120px; margin: 0 auto; }
+.container--texto { max-width: 900px; }
+
+/* Botões: retangulares, cantos arredondados */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 24px; background: var(--botao); color: #fff;
+  font: 700 16px/1.2 "Inter", sans-serif; border: 0; border-radius: 8px; cursor: pointer;
+  box-shadow: 0 6px 14px rgba(141, 212, 90, .45);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(141, 212, 90, .55); filter: brightness(1.04); }
+.btn:disabled { opacity: .6; cursor: default; transform: none; }
+.btn--grande { padding: 18px 30px; font-size: 16px; }
+.btn--pequeno { padding: 10px 18px; font-size: 15px; }
+.btn--bloco { width: 100%; }
+.btn--contorno { background: transparent; color: #fff; box-shadow: none; border: 1px solid rgba(255, 255, 255, .5); }
+.btn--contorno:hover { background: rgba(255, 255, 255, .08); box-shadow: none; }
+
+/* Topo fixo: só a logo, o acesso de clientes e o botão de contato (sem menu) */
+.topo { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--border); backdrop-filter: blur(6px); }
+.topo__inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 24px; max-width: 1168px; margin: 0 auto; }
+.topo__acoes { display: flex; align-items: center; gap: 8px; }
+.topo__login { padding: 10px 14px; font-weight: 600; font-size: 15px; color: var(--navy); border-radius: 8px; transition: background .15s; white-space: nowrap; }
+.topo__login:hover { background: var(--surface); }
+.topo .btn { white-space: nowrap; }
+.so-mobile { display: none; }
+.logo { display: block; height: 44px; width: 92px; overflow: hidden; position: relative; flex: none; }
+.logo img { position: absolute; max-width: none; width: 110px; height: 55px; left: -9px; top: -5.5px; }
+
+/* Rodapé */
+.rodape { background: var(--navy); color: rgba(255, 255, 255, .7); padding: 56px 24px 28px; font-size: 15px; }
+.rodape__colunas { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1.3fr 1fr 1fr; gap: 32px 40px; align-items: start; }
+.rodape h3 { color: #fff; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.rodape p { line-height: 1.8; white-space: nowrap; }
+.rodape__marca p { margin-top: 8px; white-space: normal; }
+.rodape .logo--branca { height: 48px; width: 100px; }
+.rodape .logo--branca img { width: 120px; height: 60px; left: -9.8px; top: -6px; }
+.rodape a { transition: color .15s; }
+.rodape a:hover { color: var(--botao); text-decoration: underline; }
+.insta { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
+.insta svg { width: 26px; height: 26px; stroke: none; }
+.baixe { max-width: 1120px; margin: 40px auto 0; text-align: center; }
+.baixe__botoes { margin-top: 14px; display: flex; justify-content: center; gap: 12px; }
+.loja { display: block; height: 48px; border-radius: 8px; transition: transform .18s ease, filter .18s ease; }
+.loja img { height: 48px; width: auto; }
+.loja:hover { transform: translateY(-3px); filter: brightness(1.12); }
+.rodape__base {
+  max-width: 1120px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12);
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 24px; font-size: 13px; color: rgba(255, 255, 255, .55);
+}
+.rodape__base a { color: rgba(255, 255, 255, .85); font-weight: 500; }
+
+/* WhatsApp flutuante */
+.whats {
+  position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center; background: #33eb69; box-shadow: 0 6px 18px rgba(51, 235, 105, .45);
+  transition: transform .18s ease;
+}
+.whats img { width: 30px; height: 30px; }
+.whats:hover { transform: scale(1.08); }
+
+@media (max-width: 899px) {
+  .so-desktop { display: none; }
+  .so-mobile { display: inline; }
+  .topo__inner { padding: 8px 16px; }
+  .topo__login { padding: 8px 10px; font-size: 14px; }
+  .topo .btn--pequeno { padding: 9px 12px; font-size: 14px; }
+  .rodape { padding: 40px 20px 96px; }   /* espaço para o botão do WhatsApp não cobrir o texto */
+  .rodape__colunas { grid-template-columns: 1fr; gap: 24px; }
+  .rodape__base { flex-direction: column; text-align: center; }
+}
+@media (max-width: 380px) { .topo__login { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Acabamento: foco visível para teclado, sombra do topo e entrada suave dos blocos */
+:focus-visible { outline: 3px solid rgba(29, 183, 129, .55); outline-offset: 3px; border-radius: 6px; }
+.topo { transition: box-shadow .25s; }
+.topo--sombra { box-shadow: 0 6px 24px rgba(11, 31, 58, .08); }
+@keyframes sobe { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+html.js .reveal:not(.visto) { opacity: 0; }
+html.js .reveal.visto { animation: sobe .6s cubic-bezier(.2, .7, .2, 1) backwards; }   /* sem "forwards": o hover dos cartões continua funcionando */
