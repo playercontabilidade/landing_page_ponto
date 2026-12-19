@@ -431,23 +431,17 @@ footer .w{display:flex;flex-wrap:wrap;align-items:center}
 footer .rodape-contato{display:contents}
 footer .rodape-base{width:100%}
 }
-.rings circle{transform-box:fill-box;transform-origin:center;stroke:#1db781}
-.rings circle:nth-child(3n+2){stroke:#8dd45a}
-.rings circle:nth-child(3n){stroke:#0f8a61}
-.rings circle:nth-child(odd){animation:anel-gira 16s linear infinite,anel-brilha 2.8s ease-in-out infinite}
-.rings circle:nth-child(even){animation:anel-gira-inv 20s linear infinite,anel-brilha 2.8s ease-in-out infinite}
-.rings circle:nth-child(1){animation-delay:0s,0s}
-.rings circle:nth-child(2){animation-delay:0s,.3s}
-.rings circle:nth-child(3){animation-delay:0s,.6s}
-.rings circle:nth-child(4){animation-delay:0s,.9s}
-.rings circle:nth-child(5){animation-delay:0s,1.2s}
-.rings circle:nth-child(6){animation-delay:0s,1.5s}
-.rings circle:nth-child(7){animation-delay:0s,1.8s}
-.rings circle:nth-child(8){animation-delay:0s,2.1s}
-.rings circle:nth-child(9){animation-delay:0s,2.4s}
+.rings circle,.rings .traco{stroke:#1db781}
+.rings circle:nth-child(3n+2),.rings .anel:nth-child(3n+2) .traco{stroke:#8dd45a}
+.rings circle:nth-child(3n),.rings .anel:nth-child(3n) .traco{stroke:#0f8a61}
+.rings circle{transform-box:fill-box;transform-origin:center}
+.rings .anel{transform-box:view-box;transform-origin:300px 300px}
+.rings circle:nth-child(odd),.rings .anel:nth-child(odd){animation:anel-gira 16s linear infinite}
+.rings circle:nth-child(even),.rings .anel:nth-child(even){animation:anel-gira-inv 20s linear infinite}
+.rings .traco{stroke-opacity:.18;transition:stroke-opacity .45s ease,filter .45s ease}
+.rings .traco.aceso{stroke-opacity:.5;filter:drop-shadow(0 0 3px rgba(29,183,129,.4))}
 @keyframes anel-gira{to{transform:rotate(360deg)}}
 @keyframes anel-gira-inv{to{transform:rotate(-360deg)}}
-@keyframes anel-brilha{0%,100%{stroke-opacity:.16;filter:drop-shadow(0 0 0 rgba(29,183,129,0))}50%{stroke-opacity:.42;filter:drop-shadow(0 0 3px rgba(29,183,129,.35))}}
 #clientes .grid>div:first-child{text-align:left;align-self:center;margin-top:0}
 #clientes h2,#clientes p.l{margin-left:0;margin-right:0}
-@media(prefers-reduced-motion:reduce){.rings circle{animation:none}}
+@media(prefers-reduced-motion:reduce){.rings circle,.rings .anel{animation:none}.rings .traco{transition:none}}
