@@ -95,17 +95,18 @@ const f=()=>{const a=+$('#a').value,b=+$('#b').value,c=+$('#c').value;$('#av').t
 document.querySelectorAll('.jt .card').forEach(b=>b.addEventListener('click',()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);b.querySelector('.fr').setAttribute('aria-hidden',v);b.querySelector('.vs').setAttribute('aria-hidden',!v)}));
 
 
-/* anéis do hero: cada traço acende por vez, no máximo 4 ao mesmo tempo */
+/* anéis do hero: em cada círculo, um traço acende e dois ficam apagados; a onda vai de dentro para fora, com no máximo 2 círculos juntos */
 (()=>{
  const svg=document.querySelector('.rings');
  if(!svg)return;
  const ns='http://www.w3.org/2000/svg';
- const tracos=[];
+ const aneis=[];
  [...svg.querySelectorAll('circle')].forEach(c=>{
   const r=+c.getAttribute('r'), partes=(c.getAttribute('stroke-dasharray')||'0 0').split(/[ ,]+/).map(Number);
   const traco=partes[0], vao=partes[1]||0, passo=traco+vao, volta=2*Math.PI*r, off=+(c.getAttribute('stroke-dashoffset')||0);
   const g=document.createElementNS(ns,'g');
   g.setAttribute('class','anel');
+  const lista=[];
   const ponto=d=>{const a=d/r;return [300+r*Math.cos(a),300+r*Math.sin(a)]};
   for(let k=-2;k<Math.ceil(volta/passo)+2;k++){
    const ini=-off+k*passo, fim=ini+traco;
@@ -116,22 +117,27 @@ document.querySelectorAll('.jt .card').forEach(b=>b.addEventListener('click',()=
    path.setAttribute('class','traco');
    path.setAttribute('d','M'+p1[0]+' '+p1[1]+' A'+r+' '+r+' 0 '+(b-a>Math.PI*r?1:0)+' 1 '+p2[0]+' '+p2[1]);
    g.appendChild(path);
-   tracos.push(path);
+   lista.push(path);
   }
   svg.appendChild(g);
+  aneis.push(lista);
   c.remove();
  });
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||!tracos.length)return;
- let i=0; const acesos=[];
- const passo=()=>{
-  const atual=tracos[i%tracos.length];
-  atual.classList.add('aceso');
-  acesos.push(atual);
-  if(acesos.length>4)acesos.shift().classList.remove('aceso');
-  i++;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!aneis.length)return;
+ let passo=0;
+ const anda=()=>{
+  const frente=Math.floor(passo/3)%aneis.length;
+  const ativos=new Set([frente,(frente+1)%aneis.length]);
+  aneis.forEach((lista,ri)=>{
+   lista.forEach((p,i)=>{
+    const ligado=ativos.has(ri)&&(((i-passo+ri)%3)+3)%3===0;
+    p.classList.toggle('aceso',ligado);
+   });
+  });
+  passo++;
  };
- passo();
- setInterval(passo,650);
+ anda();
+ setInterval(anda,650);
 })();
 
 /* WhatsApp flutuante: aparece depois do topo e some perto do formulário */
