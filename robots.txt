@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Quando o domínio estiver definido, acrescente a linha abaixo (com o endereço real):
+# Sitemap: https://SEU-DOMINIO/sitemap.xml

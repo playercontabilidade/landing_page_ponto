@@ -1,7 +1,7 @@
 // Configurações da landing. Edite aqui, sem mexer no resto do código.
 window.PONTO_AGIL_CONFIG = {
   // Endereço completo que recebe os leads (POST, JSON), ex.: https://SEU-CRM/crm/leads
-  // Deixe vazio até ter o CRM: enquanto estiver vazio, o formulário mostra a mensagem de erro padrão.
+  // Deixe vazio até ter o CRM: enquanto estiver vazio, o lead não é guardado; o formulário abre o WhatsApp com os dados.
   // ATENÇÃO: se o CRM exigir token/chave de API, NÃO coloque a chave aqui (qualquer pessoa vê o código
   // do site). Nesse caso, aponte para um pequeno serviço no servidor que recebe o lead e repassa ao CRM.
   LEAD_ENDPOINT: "",
@@ -23,6 +23,11 @@ window.PONTO_AGIL_CONFIG = {
   // WhatsApp comercial (DDI + DDD + número, só dígitos).
   WHATSAPP_NUMERO: "5511994453204",
   WHATSAPP_MENSAGEM: "Olá! Vim pelo site e quero saber mais sobre o Ponto Ágil.",
+
+  // Medição de visitas e pedidos de demonstração. Deixe vazio até ter os IDs: vazio = nada é carregado nem medido.
+  // Ao preencher, atualize a Política de Privacidade (cookies e medição).
+  GA4_ID: "",         // Google Analytics 4, ex.: G-ABC123XYZ9
+  META_PIXEL_ID: "",  // Pixel da Meta (Facebook/Instagram), só números
 
   // Calculadora de escalas (aplicação separada).
   CALCULADORA_URL: "https://calculadora.pontoagil.com.br/"

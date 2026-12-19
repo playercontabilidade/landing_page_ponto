@@ -1,0 +1,52 @@
+/* Ponto Ágil – blocos comerciais: passos, simulador de custo, segmentos, faixa de garantia */
+.hero__botoes { gap: 12px; flex-wrap: wrap; }
+.btn--zap { background: #fff; color: var(--navy); border: 1px solid var(--border); box-shadow: none; }
+.btn--zap:hover { background: var(--surface); }
+.btn--zap svg { width: 20px; height: 20px; stroke: none; fill: #25d366; }
+.hero__garantias { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--navy); font-size: 14px; font-weight: 600; }
+.hero__garantias li { display: flex; align-items: center; gap: 6px; }
+.hero__garantias svg { width: 16px; height: 16px; color: var(--green-dark); }
+@media (max-width: 899px) { .hero__garantias { justify-content: center; } .hero__botoes .btn--zap { width: 100%; } }
+
+/* Passos */
+.passos { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: p; }
+.passo { position: relative; padding: 28px; background: #fff; border: 1px solid var(--border); border-radius: 16px; }
+.passo::before { counter-increment: p; content: counter(p); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; }
+.passo h3 { margin-top: 16px; color: var(--navy); font-size: 18px; font-weight: 700; }
+.passo p { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.secao__cta { margin-top: 36px; text-align: center; }
+
+/* Simulador de custo */
+.sim { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; background: #fff; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+.sim__campos { padding: 32px; display: grid; gap: 22px; align-content: start; }
+.sim__campo label { display: flex; justify-content: space-between; gap: 12px; color: var(--navy); font-weight: 700; font-size: 15px; }
+.sim__campo output { color: var(--navy); font-weight: 800; }
+.sim__campo input[type=range] { width: 100%; margin-top: 10px; accent-color: var(--navy); min-height: 28px; }
+.sim__campo small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+.sim__res { padding: 32px; background: var(--navy); color: #fff; display: flex; flex-direction: column; justify-content: center; }
+.sim__res span { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.sim__res strong { margin-top: 8px; font-size: 44px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+.sim__res p { margin-top: 10px; color: rgba(255, 255, 255, .8); font-size: 15px; line-height: 1.6; }
+.sim__res .btn { margin-top: 22px; }
+.sim__res .sim__nota { margin-top: 16px; font-size: 12px; color: rgba(255, 255, 255, .6); }
+@media (max-width: 899px) { .sim { grid-template-columns: 1fr; } .sim__campos, .sim__res { padding: 24px; } .sim__res strong { font-size: 36px; } }
+
+/* Segmentos */
+.segmentos { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.segmento { padding: 22px; background: #fff; border: 1px solid var(--border); border-radius: 16px; }
+.segmento h3 { color: var(--navy); font-size: 16px; font-weight: 700; }
+.segmento p { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+/* Faixa de garantia antes do formulário */
+.garantias { background: var(--surface); padding: 20px 24px; }
+.garantias ul { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 24px; }
+.garantias li { display: flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 600; font-size: 15px; }
+.garantias svg { width: 22px; height: 22px; flex: none; color: var(--green-dark); }
+.planos__cta { margin-top: 28px; text-align: center; color: var(--muted); font-size: 15px; }
+.planos__cta .btn { margin-top: 12px; }
+
+@media (max-width: 899px) {
+  .passos { grid-template-columns: 1fr; }
+  .segmentos { grid-template-columns: repeat(2, 1fr); }
+  .garantias ul { grid-template-columns: 1fr; }
+}

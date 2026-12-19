@@ -1,9 +1,8 @@
-/* Ponto Ágil – Landing: formulário de contato (usado no início e na chamada final) */
+/* Ponto Ágil – Landing: formulário de contato (chamada final) */
 .cartao-form {
-  background: #fff; border: 1px solid var(--border); border-top: 5px solid var(--botao);
-  border-radius: 20px; padding: 32px; box-shadow: 0 24px 60px rgba(11, 31, 58, .14);
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px;
 }
-.hero .cartao-form { position: sticky; top: 92px; }
 .form-titulo { color: var(--navy); font-size: 24px; font-weight: 800; line-height: 1.2; }
 .form-sub { margin: 8px 0 22px; color: var(--muted); font-size: 15px; }
 .form { display: flex; flex-direction: column; }
@@ -14,24 +13,24 @@
   width: 100%; padding: 15px 16px; background: #fff; color: var(--text); font: 400 16px "Inter", sans-serif;
   border: 1.2px solid #cbd5e1; border-radius: 12px; outline: none; transition: border-color .15s, box-shadow .15s;
 }
-.campo input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(29, 183, 129, .18); }
+.campo input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(11, 31, 58, .12); }
 .campo.invalido input { border-color: #dc2626; }
 .campo__erro, .form__erro { margin-top: 4px; padding-left: 4px; font-size: 13px; color: #b91c1c; }
 .campo__erro:empty, .form__erro:empty { display: none; }
-.interesse { margin-top: 14px; padding: 10px 12px; background: #e8f7ef; border-radius: 10px; color: var(--green-dark); font-size: 14px; font-weight: 600; }
+.interesse { margin-top: 14px; padding: 10px 12px; background: var(--surface); border-radius: 10px; color: var(--navy); font-size: 14px; font-weight: 600; }
 .aceite { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 13px; color: var(--muted); cursor: pointer; }
-.aceite input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--green); flex: none; }
-.aceite a { color: var(--green-dark); font-weight: 600; text-decoration: underline; }
+.aceite input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--navy); flex: none; }
+.aceite a { color: var(--navy); font-weight: 600; text-decoration: underline; }
 .form .btn { margin-top: 18px; padding: 16px; font-size: 17px; }
 .seguro { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
 .seguro svg { width: 14px; height: 14px; }
 .confirmacao { text-align: center; padding: 16px 0; }
-.confirmacao svg { width: 56px; height: 56px; color: var(--green); }
+.confirmacao svg { width: 56px; height: 56px; color: var(--navy); }
 .confirmacao h3 { margin-top: 14px; color: var(--navy); font-size: 24px; font-weight: 800; }
 .confirmacao p { margin-top: 8px; color: var(--muted); }
-.confirmacao .btn { margin-top: 18px; }
+.confirmacao .btn { display: flex; width: 100%; margin-top: 20px; }   /* um botão por linha, com espaço entre eles */
+.confirmacao .btn--claro { margin-top: 12px; padding: 12px 16px; font-size: 15px; border: 2px solid var(--navy); box-shadow: none; }   /* ação secundária */
 
 @media (max-width: 899px) {
   .cartao-form { padding: 24px 20px; }
-  .hero .cartao-form { position: static; }
 }

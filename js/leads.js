@@ -57,6 +57,9 @@ window.Leads = (function () {
     canal = detectada;
   }
 
+  /** Identifica um envio: mesmo e-mail e mesmo interesse = mesmo pedido (não duplica no CRM). */
+  function assinaturaDe(d) { return [d && d.email || "", d && d.interesse || ""].join("|").toLowerCase(); }
+
   let contato = null;
   try { contato = JSON.parse(ler(K_CONTATO)); } catch (e) { contato = null; }
   if (!contato || !contato.nome || !contato.email) contato = null;
@@ -114,11 +117,12 @@ window.Leads = (function () {
   let enviando = false;
 
   /**
-   * Registra o lead uma única vez por navegador. Se já houver cadastro, devolve ok sem enviar de novo.
+   * Registra o lead. Só não reenvia o mesmo pedido (mesmo e-mail e mesmo interesse); outra pessoa ou outro
+   * plano no mesmo navegador é enviado normalmente.
    * Resolve com { ok: true } ou { ok: false, erro: "mensagem para a tela" }.
    */
   async function registrar(dados, pontoConversao) {
-    if (contato) return { ok: true };
+    if (contato && assinaturaDe(contato) === assinaturaDe(dados)) return { ok: true };
     if (enviando) return { ok: false, erro: "Aguarde, enviando…" };
     enviando = true;
     try {

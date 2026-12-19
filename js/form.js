@@ -14,14 +14,14 @@
   // O app da calculadora fica em outro domínio e não enxerga o localStorage daqui:
   // o visitorId e o canal seguem na URL (pa_vid, pa_canal) para não duplicar o cadastro.
   (function () {
-    const el = document.getElementById("abrirCalculadora");
-    if (!el || !cfg.CALCULADORA_URL) return;
+    const links = document.querySelectorAll("[data-calculadora]");
+    if (!links.length || !cfg.CALCULADORA_URL) return;
     const u = new URL(cfg.CALCULADORA_URL);
     const camp = Leads.parametrosDeCampanha();
     Object.keys(camp).forEach(function (k) { u.searchParams.set(k, camp[k]); });
     u.searchParams.set("pa_canal", Leads.canal);
     u.searchParams.set("pa_vid", Leads.visitorId);
-    el.setAttribute("href", u.toString());
+    links.forEach(function (el) { el.setAttribute("href", u.toString()); });
   })();
 
   /* ---------- Formulários (o mesmo modelo no início e na chamada final) ---------- */
@@ -36,7 +36,7 @@
       '<form class="form" novalidate>' +
         '<label class="campo"><span>Nome completo</span><input name="nome" type="text" autocomplete="name" required></label><p class="campo__erro" data-erro="nome"></p>' +
         '<label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label><p class="campo__erro" data-erro="email"></p>' +
-        '<label class="campo"><span>Telefone / WhatsApp com DDD</span><input name="telefone" type="tel" autocomplete="tel" required></label><p class="campo__erro" data-erro="telefone"></p>' +
+        '<label class="campo"><span>Telefone / WhatsApp com DDD</span><input name="telefone" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="tel-national" placeholder="DDD + número" required></label><p class="campo__erro" data-erro="telefone"></p>' +
         '<label class="campo"><span>Nome da empresa</span><input name="empresa" type="text" autocomplete="organization" required></label><p class="campo__erro" data-erro="empresa"></p>' +
         '<p class="interesse" hidden></p>' +
         '<label class="aceite"><input type="checkbox" name="aceite"><span>Concordo em ser contatado sobre o Ponto Ágil, conforme a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label><p class="campo__erro" data-erro="aceite"></p>' +
@@ -50,6 +50,7 @@
       '<h3 class="confirmacao__titulo">Recebemos seus dados</h3>' +
       "<p>Nosso time entra em contato em breve. Se preferir falar agora, chame no WhatsApp.</p>" +
       '<a class="btn" href="' + zap + '" target="_blank" rel="noopener">Falar agora no WhatsApp</a>' +
+      '<button type="button" class="btn btn--claro" data-novo>Enviar outro contato</button>' +
     "</div>";
   }
 
@@ -100,6 +101,13 @@
     const erroGeral = m.querySelector(".form__erro");
     const botao = m.querySelector("button[type=submit]");
 
+    // Permite enviar outro contato ou outro interesse no mesmo navegador.
+    m.querySelector("[data-novo]").addEventListener("click", function () {
+      m.querySelector(".confirmacao").hidden = true;
+      m.querySelector(".form-bloco").hidden = false;
+      form.elements.nome.focus();
+    });
+
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       erroGeral.textContent = "";
@@ -136,7 +144,25 @@
     });
   });
 
-  if (Leads.jaCadastrado) mostrarConfirmacao();
+  // Telefone: aceita só números (digitados, colados ou preenchidos pelo navegador), no máximo DDD + 9 dígitos.
+  document.addEventListener("input", function (e) {
+    const el = e.target;
+    if (!el || el.name !== "telefone") return;
+    let n = el.value.replace(/\D/g, "");
+    if (n.length > 11 && n.indexOf("55") === 0) n = n.slice(2); // tira o +55 de números colados
+    n = n.slice(0, 11);
+    if (n !== el.value) el.value = n;
+  });
+
+  // Quem já enviou antes volta com os dados preenchidos (guardados só neste navegador).
+  if (Leads.contato) {
+    montagens.forEach(function (m) {
+      const f = m.querySelector("form");
+      ["nome", "email", "telefone", "empresa"].forEach(function (k) {
+        if (Leads.contato[k]) f.elements[k].value = Leads.contato[k];
+      });
+    });
+  }
 
   /* ---------- Botões dos planos: guardam o interesse e levam ao formulário final ---------- */
   document.addEventListener("click", function (e) {
@@ -148,7 +174,7 @@
 
   /* ---------- Botões que levam a um formulário: focam o primeiro campo ---------- */
   document.addEventListener("click", function (e) {
-    const a = e.target.closest('a[href="#formulario"], a[href="#contato"]');
+    const a = e.target.closest('a[href="#contato"]');
     if (!a) return;
     const alvo = document.querySelector(a.getAttribute("href") + " input[name=nome]");
     setTimeout(function () { if (alvo && alvo.offsetParent) alvo.focus({ preventScroll: true }); }, 600);

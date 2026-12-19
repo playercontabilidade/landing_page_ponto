@@ -1,0 +1,28 @@
+# Ponto Ágil
+
+> Sistema de controle de ponto digital para empresas. Os colaboradores registram o ponto pelo celular, com localização e reconhecimento facial, e o RH acompanha a jornada em tempo real e fecha a folha com poucos cliques.
+
+O Ponto Ágil funciona na web, no Android e no iOS, aceita registro offline e informa estar em conformidade com a legislação e com a LGPD. Peça uma demonstração e o time informa o valor. Há teste grátis; a equipe explica como funciona ao pedir uma demonstração.
+
+## Recursos
+
+- Registro de ponto por app, web e tablet
+- Reconhecimento facial
+- Geolocalização e cerca virtual
+- Solicitação e aprovação de horas extras
+- Férias e folgas
+- Integração com folha de pagamento
+- Banco de horas automático
+- Escalas e turnos
+
+## Links
+
+- [Calculadora de escalas de trabalho (gratuita, escalas 5x2, 6x1 e 12x36)](https://calculadora.pontoagil.com.br/): monta a escala, mostra a cobertura por dia e simula custos.
+- [Acesso ao sistema (clientes)](https://app.pontoagil.com.br/login)
+- [Política de Privacidade](privacidade.html)
+
+## Contato
+
+- E-mail: suporte@pontoagil.com
+- WhatsApp: +55 11 99445-3204
+- Instagram: https://www.instagram.com/sistemapontoagil/
