@@ -145,14 +145,26 @@ document.querySelectorAll('.jt .card').forEach(b=>b.addEventListener('click',()=
  const zap=document.getElementById('whats');
  const inicio=document.querySelector('.hero');
  const fim=document.querySelector('#contato');
+ const pedido=document.querySelector('#demonstracao');
  if(!zap||!inicio||!fim||!('IntersectionObserver' in window))return;
  document.documentElement.classList.add('js-whats');
- const vistos={inicio:true,fim:false};
- const atualiza=()=>zap.classList.toggle('whats--visivel',!vistos.inicio&&!vistos.fim);
+ const vistos={inicio:true,fim:false,pedido:false};
+ const atualiza=()=>zap.classList.toggle('whats--visivel',!vistos.inicio&&!vistos.fim&&!vistos.pedido);
  const obs=new IntersectionObserver(itens=>{
-  itens.forEach(i=>{vistos[i.target===inicio?'inicio':'fim']=i.isIntersecting});
+  itens.forEach(i=>{
+   if(i.target===inicio)vistos.inicio=i.isIntersecting;
+   else if(i.target===pedido)vistos.pedido=i.isIntersecting;
+   else vistos.fim=i.isIntersecting;
+  });
   atualiza();
  });
  obs.observe(inicio);
  obs.observe(fim);
+ if(pedido)obs.observe(pedido);
 })();
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href="#demonstracao"]');
+ if(!a)return;
+ const alvo=document.querySelector('#demonstracao input[name=nome]');
+ setTimeout(()=>{if(alvo&&alvo.offsetParent)alvo.focus({preventScroll:true})},600);
+});
