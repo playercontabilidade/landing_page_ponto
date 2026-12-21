@@ -125,7 +125,7 @@
       const rotulo = botao.textContent;
       botao.textContent = "Enviando…";
       let r;
-      if (cfg.LEAD_ENDPOINT) {
+      if (cfg.LEADS_API_URL || cfg.LEAD_ENDPOINT) {
         r = await Leads.registrar(v, "landing");
       } else {
         // Sem CRM configurado ainda: o lead não se perde, vai para o WhatsApp do comercial já preenchido.
