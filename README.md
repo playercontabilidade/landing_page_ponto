@@ -38,10 +38,10 @@ As seções que saíram da página estão guardadas em `docs/secoes-removidas-20
 | Ligar a medição (Analytics e pixel) | `GA4_ID` e `META_PIXEL_ID` em `js/config.js` |
 | Política de Privacidade | `privacidade.html` e `css/privacidade.css` (ela ainda usa `css/base.css`) |
 
-## Leads e CRM (pendente)
-O formulário monta o envio no formato `POST /crm/leads`. Enquanto `LEAD_ENDPOINT` estiver vazio em `js/config.js`, o lead **não é guardado**:
-ao enviar, abre o WhatsApp comercial com os dados já preenchidos e mostra a confirmação. Com o endpoint configurado, envia ao CRM.
-O mesmo e-mail com o mesmo interesse não é reenviado; outra pessoa ou outro plano é enviado. Detalhes em `docs/CRM-INTEGRACAO.md`.
+## Leads e CRM
+O formulário envia nome, origem, e-mail, telefone, empresa e observações para `/api/leads`, a Vercel Function intermediária. Configure `CHAT_API_BASE_URL` e `CHAT_API_TOKEN` no ambiente da função Vercel; a página não recebe o token. Em `js/config.js`, `LEADS_API_URL` pode apontar para `/api/leads` na Vercel ou para a URL absoluta da função quando a página estiver na Hostinger. Configure `LEADS_ALLOWED_ORIGINS` na Vercel com as origens da página para habilitar CORS. Detalhes em `docs/CRM-INTEGRACAO.md`.
+Se o endpoint estiver vazio, o formulário abre o WhatsApp comercial com os dados preenchidos. Com `/api/leads` e as variáveis da função configuradas, envia ao CRM e mostra a confirmação.
+O mesmo e-mail com o mesmo interesse não é reenviado; outra pessoa ou outro plano é enviado. Contrato, autenticação e configuração estão em `docs/CRM-INTEGRACAO.md`.
 Os anúncios devem apontar para esta página com `utm_source=instagram|facebook|google` para o CRM identificar a origem.
 
 ## Antes de publicar

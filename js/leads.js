@@ -77,12 +77,14 @@ window.Leads = (function () {
   /** Texto livre com a origem e a campanha, para o time comercial ler direto no CRM. */
   function montarObservacoes(origem, pontoConversao, interesse) {
     const partes = [
-      "Origem: " + NOMES[origem],
+      "Origem: " + (NOMES[origem] || origem),
       "Primeiro canal: " + NOMES[canal],
       "Conversão: " + ({ calculadora: "calculadora de escalas", landing: "landing page" }[pontoConversao] || "formulário do site")
     ];
     const camp = parametrosDeCampanha();
     Object.keys(camp).forEach(function (k) { if (camp[k]) partes.push(k + "=" + camp[k]); });
+    const origemUrl = (window.PONTO_AGIL_CONFIG || {}).LEADS_ORIGIN_URL;
+    if (origemUrl) partes.push("URL de origem: " + origemUrl);
     if (interesse) partes.push("Interesse: " + interesse);
     partes.push("visitante=" + visitorId);
     return partes.join(" | ");
@@ -93,24 +95,18 @@ window.Leads = (function () {
    * não informados) são omitidos, para o CRM não rejeitar o cadastro.
    */
   function montarCorpo(dados, pontoConversao) {
-    const cfg = (window.PONTO_AGIL_CONFIG || {}).CRM || {};
-    const origem = pontoConversao === "calculadora" ? "calculadora" : canal;
+    const publicCfg = window.PONTO_AGIL_CONFIG || {};
+    const origem = pontoConversao === "calculadora"
+      ? (publicCfg.LEADS_ORIGIN || "Calculadora")
+      : (canal === "site" ? (publicCfg.LEADS_ORIGIN || NOMES[canal]) : (NOMES[canal] || canal));
     const corpo = {
       nome: dados.nome,
       email: dados.email,
       telefone: telefoneLimpo(dados.telefone),
       empresa: dados.empresa,
-      tipo: cfg.TIPO || "LEAD",
-      observacoes: montarObservacoes(origem, pontoConversao, dados.interesse),
-      idiomaPadrao: cfg.IDIOMA_PADRAO || "pt-BR"
+      origem: NOMES[origem] || origem,
+      observacoes: montarObservacoes(origem, pontoConversao, dados.interesse)
     };
-    const fonte = (cfg.FONTE_IDS || {})[origem];
-    if (fonte) corpo.fonteId = fonte;
-    if (cfg.FUNIL_ATUAL_ID) corpo.funilAtualId = cfg.FUNIL_ATUAL_ID;
-    if (cfg.RESPONSAVEL_ID) corpo.responsavelId = cfg.RESPONSAVEL_ID;
-    if (cfg.USUARIO_ID) corpo.usuarioId = cfg.USUARIO_ID;
-    if (cfg.TAG_IDS && cfg.TAG_IDS.length) corpo.tagIds = cfg.TAG_IDS;
-    if (typeof cfg.PUBLICO === "boolean") corpo.publico = cfg.PUBLICO;
     return corpo;
   }
 
@@ -126,7 +122,8 @@ window.Leads = (function () {
     if (enviando) return { ok: false, erro: "Aguarde, enviando…" };
     enviando = true;
     try {
-      const endpoint = (window.PONTO_AGIL_CONFIG || {}).LEAD_ENDPOINT;
+      const publicCfg = window.PONTO_AGIL_CONFIG || {};
+      const endpoint = publicCfg.LEADS_API_URL || publicCfg.LEAD_ENDPOINT;
       if (!endpoint) throw new Error("LEAD_ENDPOINT não configurado");
       const corpo = montarCorpo(dados, pontoConversao);
       const ctrl = new AbortController();

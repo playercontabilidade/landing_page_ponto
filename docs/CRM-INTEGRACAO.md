@@ -1,50 +1,98 @@
-# Integração com o CRM
+# Recebimento de leads no CRM
 
-A landing page e a calculadora enviam o lead com `POST /crm/leads` (JSON). O código que monta o corpo está em
-`js/leads.js` (função `montarCorpo`) e as configurações em `js/config.js` (`LEAD_ENDPOINT` e `CRM`).
+## Limite deste repositório
 
-## Campos enviados
+Este repositório contém somente a landing page estática. Não contém o servidor do CRM, seu esquema de banco de dados nem o Kanban. Portanto, o endpoint abaixo é o contrato de implementação para a API do CRM; o recebimento, persistência, autenticação por tenant e promoção dos cartões precisam ser implementados no repositório/serviço do CRM.
 
-| Campo do CRM | O que o site envia |
-|---|---|
-| `nome`, `email`, `empresa` | o que o visitante digitou no formulário |
-| `telefone` | só dígitos, DDD + número (ex.: `11999999999`; o DDI 55 é removido) |
-| `tipo` | `LEAD` (`CRM.TIPO`) |
-| `idiomaPadrao` | `pt-BR` |
-| `fonteId` | UUID da fonte do canal de origem (`CRM.FONTE_IDS`): instagram, facebook, google, site ou calculadora |
-| `observacoes` | texto com origem, primeiro canal, ponto de conversão, parâmetros de campanha e código do visitante. Ex.: `Origem: Instagram \| Primeiro canal: Instagram \| Conversão: formulário do site \| utm_source=instagram \| utm_campaign=natal \| visitante=b5bd…` |
-| `funilAtualId`, `responsavelId`, `usuarioId`, `tagIds`, `publico` | valores fixos de `CRM` em `js/config.js`; **só são enviados se preenchidos** |
+## Endpoint
 
-Não enviados (o site não coleta): `cpfCnpj`, `segmento`, `cargo`, `website`, `valorLead`.
+```http
+POST /integracao/crm/leads
+Content-Type: application/json
+X-Chat-Api-Token: <token ativo do tenant>
+```
 
-## Como identificar a origem
-O CRM identifica a origem pelo **`fonteId`**. Para isso, no CRM crie uma fonte para cada canal
-(Instagram, Facebook, Google, Site institucional, Calculadora) e copie o UUID de cada uma para
-`CRM.FONTE_IDS` em `js/config.js`. O canal é descoberto pelo endereço do anúncio
-(`utm_source=instagram|facebook|google`, `gclid`, `fbclid`; sem nada = site). Os anúncios precisam usar links com esses parâmetros.
-O primeiro canal do visitante também fica escrito em `observacoes`.
+O CRM deve procurar o tenant pelo token ativo armazenado em `tenant.chat_api_token`. Token ausente, inválido ou inativo deve ser recusado sem revelar se algum tenant/token existe (por exemplo, `401 Unauthorized`). O token pertence a cada tenant: não criar chave global em substituição a ele, não devolvê-lo em respostas e nunca incluí-lo no código, bundle ou configuração do frontend.
 
-## O que falta preencher (precisa do CRM)
-1. `LEAD_ENDPOINT` com o endereço completo, ex.: `https://SEU-CRM/crm/leads`.
-2. Os UUIDs das 5 fontes, e (se quiser) funil, responsável, usuário e tags.
-3. **Autenticação:** se o CRM exigir token ou chave de API, não coloque no site (qualquer pessoa vê o código). Use um pequeno serviço no servidor que recebe o lead do site, adiciona o token e repassa ao CRM; aponte `LEAD_ENDPOINT` para esse serviço. O CRM também precisa permitir chamadas vindas do domínio do site (CORS) quando o envio for direto.
+### Corpo
 
-## Calculadora (app separado)
-Ela deve enviar o mesmo formato, com `fonteId` da fonte "Calculadora" e `observacoes` indicando a conversão
-na calculadora. O site já manda no link da calculadora `pa_canal` (primeiro canal do visitante) e `pa_vid`
-(código do visitante) para ela repetir em `observacoes` (`Primeiro canal: …` e `visitante=…`).
-Pedir os dados (nome, empresa, e-mail, telefone/WhatsApp) só no primeiro resultado, como na tela atual.
+`nome` e `origem` são obrigatórios. Aceitar strings não vazias após trim; validar tipo e tamanho máximo antes de persistir. `email`, `telefone`, `empresa` e `observacoes` são opcionais e, quando informados, devem ser strings dentro dos limites definidos pelo CRM. Rejeitar tipos inesperados e valores que excedam os limites com `400 Bad Request` e erro por campo. Aplicar limites coerentes com as colunas/modelos existentes (o contrato não fixa números sem acesso ao esquema real).
 
-Exemplo de corpo mínimo:
+```json
+{
+  "nome": "Maria Silva",
+  "origem": "Instagram",
+  "email": "maria@empresa.com",
+  "telefone": "11999999999",
+  "empresa": "Empresa LTDA",
+  "observacoes": "utm_campaign=natal | visitante=abc123"
+}
+```
+
+### Processamento requerido
+
+1. Autenticar pelo header e resolver o tenant correspondente.
+2. Exigir CRM ativo para o tenant e pelo menos um funil ativo. Sem CRM ativo, retornar `403 Forbidden`; sem funil ativo, retornar `409 Conflict`. Não criar parcialmente o lead.
+3. Encontrar ou criar a fonte a partir de `origem`, comparando sem diferença entre maiúsculas/minúsculas (idealmente também aparando espaços). Fazer a busca/criação de modo atômico para evitar duplicatas concorrentes.
+4. Criar o registro como `tipo=LEAD`, ativo e público, na primeira etapa ativa do funil ativo; inicialmente sem responsável e sem usuário associado.
+5. Assegurar uma coluna **real** no Kanban de chats com o nome da origem, reutilizando a existente sem duplicá-la por capitalização.
+6. Validar se o telefone pode ser usado no WhatsApp segundo a regra já adotada pelo CRM. Se válido: criar ou reutilizar o contato e a solicitação/conversa, criar o cartão de conversa na coluna da origem e vincular o usuário do contato ao lead. Não enviar mensagem nem disparar saudação durante esse fluxo. Sem telefone válido, manter o lead no CRM sem ações de conversa/cartão no Kanban.
+7. Devolver o identificador criado. A persistência de lead/fonte e a criação dos itens de conversa devem respeitar transações e idempotência/conflitos do modelo existente.
+
+Resposta de sucesso (`201 Created`):
+
+```json
+{ "id": "uuid-do-lead" }
+```
+
+Exemplos de erro:
+
+```json
+{ "erro": "Token ausente ou inválido" }
+```
+
+```json
+{
+  "erro": "Dados inválidos",
+  "campos": { "nome": "Informe um nome válido.", "origem": "Informe a origem." }
+}
+```
+
+Usar `401` para token inválido, `400` para payload inválido, `403` para CRM desativado e `409` quando não existir funil ativo. Respostas de erro não devem conter token nem dados internos do tenant.
+
+## Kanban e leads antigos
+
+Ao carregar o Kanban, localizar leads antigos elegíveis que tenham telefone válido para WhatsApp e promover os que ainda não têm conversa/cartão para o mesmo fluxo (contato e solicitação/conversa, coluna real pelo nome da origem e vínculo do usuário do contato). A operação deve ser idempotente e não pode enviar mensagem. Leads sem telefone elegível ficam no CRM, fora das ações de conversa.
+
+Os cartões criados ou promovidos precisam usar o mesmo modelo, identificadores e relacionamentos dos cartões de conversa existentes. Assim, ações padrão — abrir conversa, atribuir e movimentar entre colunas — continuam funcionando. Não renderizar um cartão visual independente que não participa das rotas e mutações normais do Kanban.
+
+## Serviço chamador Vercel e configuração
+
+Este repositório inclui `api/leads.js`, uma Vercel Function intermediária. A landing envia leads a `/api/leads`; a função valida o payload e encaminha ao CRM. As variáveis abaixo pertencem ao runtime da função na Vercel, nunca ao frontend:
+
+- `CHAT_API_BASE_URL`: URL base da API do CRM.
+- `CHAT_API_TOKEN`: token do tenant usado no header `X-Chat-Api-Token`.
+- `LEADS_ALLOWED_ORIGINS`: lista separada por vírgulas de origens autorizadas no navegador, sem barra final (por exemplo `https://www.seudominio.com,https://seudominio.com`).
+
+Cadastre as variáveis em **Vercel → Project → Settings → Environment Variables** e redeploye. Marque `CHAT_API_TOKEN` como secret/sensitive. A função envia `POST ${CHAT_API_BASE_URL}/integracao/crm/leads`, JSON e `X-Chat-Api-Token: ${CHAT_API_TOKEN}`. `CHAT_API_BASE_URL` deve ser somente a raiz, por exemplo `https://api.heyachat.com.br`, sem o caminho da rota.
+
+No frontend, `LEADS_API_URL` em `js/config.js` deve apontar para a URL pública da função: `/api/leads` quando a página estiver na Vercel, ou `https://<domínio-vercel>/api/leads` quando a página estiver na Hostinger. A Hostinger deve ser incluída em `LEADS_ALLOWED_ORIGINS`. Não configure token no frontend. `API_BASE_URL` e `API_BASE_URL_ALT` são URLs públicas do app e não devem armazenar segredo.
+
+Para testar localmente com Vercel CLI, configure as variáveis no ambiente do processo `vercel dev`; inclua `http://localhost:3000` em `LEADS_ALLOWED_ORIGINS`. Para testar a função sem navegador/Postman, a ausência do header `Origin` é permitida.
+
+## Exemplo de envio pela landing
+
+`js/leads.js` monta um corpo com origem textual e campos opcionais. Exemplo:
+
 ```json
 {
   "nome": "Maria Silva",
   "email": "maria@empresa.com",
   "telefone": "11999999999",
   "empresa": "Empresa LTDA",
-  "tipo": "LEAD",
-  "fonteId": "uuid-da-fonte-calculadora",
-  "observacoes": "Origem: Calculadora | Primeiro canal: Instagram | Conversão: calculadora de escalas | visitante=abc123",
-  "idiomaPadrao": "pt-BR"
+  "origem": "Instagram",
+  "observacoes": "Origem: Instagram | Primeiro canal: Instagram | Conversão: formulário do site | utm_campaign=natal | visitante=abc123"
 }
 ```
+
+O telefone enviado pela landing é normalizado para dígitos e sem DDI 55 quando informado. Origem é derivada dos parâmetros de campanha (`utm_source`, `gclid` e `fbclid`); sem campanha, usa `Site institucional`. A integração precisa aceitar o valor textual, não UUID de fonte fornecido pelo navegador.

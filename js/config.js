@@ -1,13 +1,17 @@
 // Configurações da landing. Edite aqui, sem mexer no resto do código.
 window.PONTO_AGIL_CONFIG = {
-  // Endereço completo que recebe os leads (POST, JSON), ex.: https://SEU-CRM/crm/leads
+  // Configurações públicas do envio de leads. A URL deve receber POST, JSON,
+  // e encaminhar ao CRM. Não configure token/segredo no frontend.
+  LEADS_API_URL: "https://landingpageponto.vercel.app/api/leads",
+  LEADS_ORIGIN: "Ponto Ágil",
+  LEADS_ORIGIN_URL: "",
+
+  // Compatibilidade: se LEADS_API_URL estiver vazio, usa LEAD_ENDPOINT.
   // Deixe vazio até ter o CRM: enquanto estiver vazio, o lead não é guardado; o formulário abre o WhatsApp com os dados.
-  // ATENÇÃO: se o CRM exigir token/chave de API, NÃO coloque a chave aqui (qualquer pessoa vê o código
-  // do site). Nesse caso, aponte para um pequeno serviço no servidor que recebe o lead e repassa ao CRM.
   LEAD_ENDPOINT: "",
 
-  // Dados enviados ao CRM (campos de POST /crm/leads). Veja docs/CRM-INTEGRACAO.md.
-  // Campo com valor vazio não é enviado.
+  // Compatibilidade com configurações antigas; o endpoint de integração recebe nome/origem
+  // e os campos opcionais definidos em docs/CRM-INTEGRACAO.md.
   CRM: {
     TIPO: "LEAD",
     IDIOMA_PADRAO: "pt-BR",
