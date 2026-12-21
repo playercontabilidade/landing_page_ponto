@@ -8,7 +8,7 @@ HTML, CSS e JavaScript puro, sem build.
 - No terminal, dentro da pasta: `python -m http.server 8081` e abra http://localhost:8081
 
 ## Estrutura da página (ordem)
-aviso "É lei" · logo · hero (texto + foto do notebook e do celular + carrossel) · "Troque a planilha pelo celular" · módulos em abas · jeitos de trabalhar · clientes em vídeo · simulador · calculadora de escalas · 3 passos · dúvidas e formulário · rodapé · WhatsApp flutuante.
+aviso "É lei" · logo · hero (texto + foto do notebook e do celular + carrossel) · formulário da demonstração · diferenciais · NR-1 · resultados · "Troque a planilha pelo celular" · módulos em abas · jeitos de trabalhar · clientes em vídeo · simulador · calculadora de escalas · 3 passos · texto institucional · dúvidas e formulário · rodapé · WhatsApp flutuante.
 
 As seções que saíram da página estão guardadas em `docs/secoes-removidas-2026-12-18.html`.
 
