@@ -60,7 +60,7 @@ const f=()=>{const a=+$('#a').value,b=+$('#b').value,c=+$('#c').value;$('#av').t
  });
  document.querySelectorAll('.hero .w>div:first-child>*').forEach((e,i)=>e.style.setProperty('--i',i));
  if(reduz||!('IntersectionObserver' in window))return;
- const grupos=['.s .top>p','.s .tag','.s .l','.sc .col','.jt .card','.lei .it','.pas li','.pas .btn','.sim','.vd','.calc .w>div','.calc .es','#faq details','.form','.cartao-form','.dif article','.resultados .pares article','.institucional p','.institucional .btn'];
+ const grupos=['.s .top>p','.s .tag','.s .l','.sc .col','.jt .card','.lei .it','.pas li','.pas .btn','.sim','.vd','.calc .w>div','.calc .es','#faq details','.form','.cartao-form','.dif article','.foto-circulo','.foto-nr1','.resultados .pares article','.institucional p','.institucional .btn'];
  const vistos=new Set();
  grupos.forEach(sel=>document.querySelectorAll(sel).forEach(e=>{
   if(vistos.has(e)||e.closest('.hero .w>div:first-child'))return;vistos.add(e);e.classList.add('rv');
