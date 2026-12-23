@@ -523,4 +523,5 @@ section.pedido::before{background:repeating-radial-gradient(circle at 50% 42%,tr
 .foto-nr1{justify-self:center}
 .foto-nr1{max-width:300px}
 .foto-circulo,.institucional .foto-circulo{justify-self:center}
+.institucional .foto-lado{gap:44px}
 }
